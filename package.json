@@ -1,0 +1,18 @@
+{
+  "name": "capyhub-personal",
+  "version": "1.0.0",
+  "description": "CapyHub — Nền tảng Quản trị Bang Hội & Discord Bot 60vs60 (Bản Cá Nhân)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "multer": "^2.0.0"
+  }
+}

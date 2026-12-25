@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+    --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: var(--font-sans);
+    background-color: #f1f5f9;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+}
+
+/* Subtle Daylight Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Drag & Drop Visual States */
+#lineup-root [data-drag-type] img {
+    -webkit-user-drag: none;
+    user-select: none;
+    pointer-events: none;
+}
+
+#lineup-root .gh-dragging {
+    opacity: 0.35 !important;
+    transform: scale(0.98);
+}
+
+#lineup-root .gh-drop-active {
+    outline: 2px solid #2563eb !important;
+    outline-offset: -2px;
+    background-color: #eff6ff !important;
+}
+
+#lineup-root .gh-pool-drop-active {
+    border-color: #e11d48 !important;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15) !important;
+    background-color: #fff1f2 !important;
+}
+
+#lineup-root:not(.gh-dragging-slot) .gh-pool-remove-hint {
+    display: none;
+}
+
+/* Compact Full-Viewport Slot Row & Combo Input */
+.slot-row {
+    height: 30px;
+    display: grid;
+    grid-template-columns: 44% 56%;
+    border-top: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    transition: background-color 0.1s ease;
+}
+
+.slot-row:hover {
+    background-color: #f8fafc;
+}
+
+.combo-input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    padding: 0 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    text-align: center;
+    outline: none;
+    text-overflow: ellipsis;
+    transition: all 0.12s ease;
+}
+
+.combo-input:hover {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+.combo-input:focus {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1.5px #3b82f6;
+}
+
+/* Group Containers (Merged vs Split) */
+.tactical-group-box {
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.tactical-group-box:hover {
+    box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+}
+
+.tactical-group-box.group-tru {
+    border-color: #f59e0b;
+}
+
+.tactical-group-box.group-def {
+    border-color: #10b981;
+}
+
+.tactical-group-box.group-custom {
+    border-color: #6366f1;
+}
+
+@keyframes ghToastSlideIn {
+    from {
+        opacity: 0;
+        transform: translate3d(12px, -4px, 0) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.gh-toast-in {
+    animation: ghToastSlideIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ======================== RESPONSIVE MOBILE & TABLET LAYOUT ======================== */
+
+/* Desktop (>= 1280px): Giữ nguyên 100% bố cục 5 cột 1 màn hình */
+.tactical-row-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+}
+
+.tactical-group-box {
+    grid-column: span var(--group-span, 1) / span var(--group-span, 1);
+}
+
+.tactical-group-teams {
+    display: grid;
+    grid-template-columns: repeat(var(--group-span, 1), minmax(0, 1fr));
+}
+
+.tactical-group-teams > * + * {
+    border-left: 1px solid #cbd5e1;
+}
+
+/* Tablet (768px - 1279px): Xếp 2 tổ/hàng trong nhóm gộp, dễ đọc hơn */
+@media (max-width: 1279px) {
+    .tactical-row-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tactical-group-box {
+        grid-column: 1 / -1;
+    }
+
+    .tactical-group-teams {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tactical-group-teams[data-span="1"] {
+        grid-template-columns: 1fr;
+    }
+
+    .tactical-group-teams > * {
+        border-left: none;
+        border-bottom: 1.5px solid #cbd5e1;
+    }
+
+    .tactical-group-teams > *:nth-child(2n) {
+        border-left: 1px solid #cbd5e1;
+    }
+}
+
+/* Mobile (< 768px): Xếp dọc 1 tổ toàn chiều ngang, nút & dòng slot cao hơn để bấm ngón tay cực dễ */
+@media (max-width: 767px) {
+    html, body {
+        overflow-x: hidden;
+        touch-action: manipulation;
+    }
+
+    .tactical-group-teams,
+    .tactical-group-teams[data-span] {
+        grid-template-columns: 1fr !important;
+    }
+
+    .tactical-group-teams > * {
+        border-left: none !important;
+        border-bottom: 2px solid #cbd5e1;
+    }
+
+    .tactical-group-teams > *:last-child {
+        border-bottom: none;
+    }
+
+    .slot-row {
+        height: 38px;
+        grid-template-columns: 46% 54%;
+    }
+
+    .combo-input {
+        font-size: 12.5px;
+        padding: 0 8px;
+    }
+
+    /* Cuộn ngang mượt cho bảng Thành viên & Báo cáo Chuyên cần trên màn hình nhỏ */
+    .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 620px;
+    }
+}

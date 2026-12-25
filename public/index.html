@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Hồn Tông — Bảng Chiến Thuật &amp; Điểm Danh 60vs60</title>
+    <link id="app-favicon" rel="icon" type="image/png" href="/images/guild-logo.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#ffffff">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body class="bg-[#f1f5f9] text-slate-900 antialiased min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Full-Screen Pure Light Studio Admin Login Gate -->
+    <div id="login-overlay" class="fixed inset-0 z-50 bg-gradient-to-br from-slate-100 via-blue-50/50 to-slate-200/80 hidden items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-2xl p-7 sm:p-9 space-y-6">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-24 h-24 rounded-2xl overflow-hidden shadow-lg ring-4 ring-slate-100 bg-slate-900 mb-4">
+                    <img id="login-guild-logo" src="/images/guild-logo.png" alt="Luyện Hồn Tông" class="w-full h-full object-cover">
+                </div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600 bg-blue-50 border border-blue-200/80 px-3 py-1 rounded-full mb-2">
+                    Hệ Thống Quản Trị Chiến Thuật
+                </span>
+                <h1 id="login-guild-name" class="text-2xl font-extrabold text-slate-900 tracking-tight">LUYỆN HỒN TÔNG</h1>
+                <p id="login-guild-slogan" class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản Quản trị viên (Admin) để điều phối đội hình &amp; điểm danh</p>
+            </div>
+
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+                <div id="login-error-box" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-bold text-rose-600 text-center"></div>
+
+                <div>
+                    <label for="login-username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Tên đăng nhập Admin</label>
+                    <input id="login-username" type="text" required autocomplete="username" value="admin" placeholder="Nhập tài khoản admin..."
+                           class="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white px-4 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-600 transition">
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Mật khẩu</label>
+                    <div class="relative">
+                        <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••"
+                               class="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white pl-4 pr-16 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-600 transition">
+                        <button type="button" onclick="toggleLoginPasswordVisibility()" id="toggle-pass-btn"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 hover:text-slate-700 cursor-pointer">
+                            Hiện
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs">
+                    <label class="inline-flex items-center gap-2 font-semibold text-slate-600 cursor-pointer">
+                        <input id="login-remember" type="checkbox" checked class="rounded text-blue-600">
+                        <span>Ghi nhớ đăng nhập (30 ngày)</span>
+                    </label>
+                    <span class="text-[11px] text-slate-400">Chỉ dành cho Ban Quản Trị</span>
+                </div>
+
+                <button type="submit" class="w-full py-3 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer">
+                    Đăng Nhập Hệ Thống →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Slim 48px Top Studio Header (Desktop full nav · Mobile clean top bar + bottom nav) -->
+    <header class="sticky top-0 z-40 h-12 bg-white/95 backdrop-blur-md border-b border-slate-200 px-2.5 sm:px-3 lg:px-5 flex items-center justify-between gap-2 lg:gap-3 shadow-2xs">
+        <!-- Brand & Guild Logo -->
+        <div class="flex items-center gap-2 min-w-0">
+            <a href="#lineup" onclick="switchTab('lineup')" class="flex items-center gap-2 group min-w-0">
+                <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden shadow-sm ring-1 ring-slate-300 shrink-0 bg-slate-900">
+                    <img id="nav-guild-logo" src="/images/guild-logo.png" alt="Luyện Hồn Tông" class="w-full h-full object-cover">
+                </div>
+                <div class="leading-tight min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span id="nav-guild-name" class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 truncate">Luyện Hồn Tông</span>
+                        <span class="hidden md:inline-block text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">60VS60</span>
+                    </div>
+                    <div id="nav-guild-slogan" class="hidden sm:block text-[10px] font-semibold text-slate-400 truncate">Bảng Chiến Thuật Trụ &amp; DEF</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Center Navigation Pills (Desktop >= 1024px) -->
+        <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+            <button onclick="switchTab('lineup')" data-tab-btn="lineup" class="nav-tab-btn px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                <span>Bảng Chiến Thuật</span>
+                <span id="nav-badge-lineup" class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-blue-100 text-blue-700">60/60</span>
+            </button>
+            <button onclick="switchTab('schedule')" data-tab-btn="schedule" class="nav-tab-btn px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <span>Lịch &amp; Điểm Danh</span>
+            </button>
+            <button onclick="switchTab('members')" data-tab-btn="members" class="nav-tab-btn px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Thành Viên</span>
+                <span id="nav-badge-members" class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-slate-200 text-slate-700">64</span>
+            </button>
+            <button onclick="switchTab('analytics')" data-tab-btn="analytics" class="nav-tab-btn px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+                <span>Chuyên Cần</span>
+            </button>
+            <button onclick="switchTab('settings')" data-tab-btn="settings" class="nav-tab-btn px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Cấu Hình</span>
+            </button>
+        </nav>
+
+        <!-- Right Status, Export & Admin Logout -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div onclick="switchTab('settings')" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-[11px] font-semibold text-slate-700 cursor-pointer transition">
+                <span id="bot-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span id="bot-status-text">Bot: Offline</span>
+            </div>
+            <button onclick="previewAndDownloadLineupModal()" class="py-1.5 px-2.5 sm:px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] sm:text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span class="hidden sm:inline">Xuất Ảnh &amp; Gửi Discord</span>
+                <span class="sm:hidden">Xuất Ảnh</span>
+            </button>
+            <div class="hidden sm:block h-4 w-[1px] bg-slate-200 mx-0.5"></div>
+            <div class="inline-flex items-center gap-1 sm:gap-1.5 bg-slate-100 border border-slate-200 rounded-lg px-2 sm:px-2.5 py-1 text-xs font-bold text-slate-700">
+                <span id="nav-admin-username" class="hidden sm:inline text-[11px]">👤 admin</span>
+                <button onclick="logoutAdmin()" title="Đăng xuất tài khoản Admin" class="text-[11px] font-extrabold text-rose-600 hover:text-rose-700 sm:ml-1 cursor-pointer">
+                    Thoát
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="toast-container" class="fixed top-14 left-3 right-3 sm:left-auto sm:right-5 z-50 space-y-2 sm:max-w-sm pointer-events-none"></div>
+    <datalist id="combo-presets-list"></datalist>
+
+    <!-- Full-Viewport Workspace (extra bottom padding on mobile for bottom nav bar) -->
+    <main class="flex-1 w-full max-w-[1900px] mx-auto px-2 sm:px-4 py-2.5 pb-20 lg:pb-2.5">
+        <div id="default-pass-warning" class="hidden mb-2.5 rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950">
+            <div class="flex items-center gap-2 font-semibold">
+                <span>⚠️</span>
+                <span>Tài khoản Admin vẫn đang dùng <strong>mật khẩu mặc định</strong>. Vì trang đang mở công khai qua internet, hãy đổi mật khẩu mạnh ngay!</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="openAdminSecurityTab()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-extrabold cursor-pointer">
+                    🔐 Đổi mật khẩu ngay
+                </button>
+                <button type="button" onclick="document.getElementById('default-pass-warning')?.classList.add('hidden')" class="text-amber-700 hover:text-amber-950 font-bold px-1 cursor-pointer">✕</button>
+            </div>
+        </div>
+        <div id="tab-lineup" class="tab-view space-y-2.5"></div>
+        <div id="tab-schedule" class="tab-view hidden space-y-4"></div>
+        <div id="tab-members" class="tab-view hidden space-y-4"></div>
+        <div id="tab-analytics" class="tab-view hidden space-y-4"></div>
+        <div id="tab-settings" class="tab-view hidden space-y-4"></div>
+    </main>
+
+    <!-- Mobile Sticky Bottom Navigation Bar (< 1024px) -->
+    <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-2px_10px_rgba(15,23,42,0.06)] pb-[env(safe-area-inset-bottom)]">
+        <div class="grid grid-cols-5 h-14">
+            <button onclick="switchTab('lineup')" data-mobile-tab="lineup" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-slate-500 cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                <span>Đội Hình</span>
+            </button>
+            <button onclick="switchTab('schedule')" data-mobile-tab="schedule" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500 cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <span>Điểm Danh</span>
+            </button>
+            <button onclick="switchTab('members')" data-mobile-tab="members" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500 cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Thành Viên</span>
+            </button>
+            <button onclick="switchTab('analytics')" data-mobile-tab="analytics" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500 cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+                <span>Chuyên Cần</span>
+            </button>
+            <button onclick="switchTab('settings')" data-mobile-tab="settings" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500 cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Cấu Hình</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Clean Light Modal Container (Mobile-friendly scrollable sheet) -->
+    <div id="modal-backdrop" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-end sm:items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div id="modal-content" class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full p-4 sm:p-6 relative max-h-[90dvh] overflow-y-auto"></div>
+    </div>
+
+    <script src="/js/lineup.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

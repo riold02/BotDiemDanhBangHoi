@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# SQLite databases & backups (runtime data)
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+backups/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Raw unused large artwork
+Gemini_Generated_Image_*.png
